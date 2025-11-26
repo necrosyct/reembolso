@@ -1,0 +1,59 @@
+/* Estilos customizados para a estética Dark Blue & Gold (Inspirado na imagem) */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Fundo Dark Blue (simulando a casa) */
+    background-color: #1e293b; 
+}
+.aesthetic-card {
+    background-color: #334155; /* Cor de fundo do card (Slate Blue) */
+    /* Sombra suave e arredondada */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.1); 
+    border: 1px solid #475569; /* Borda sutil */
+    transition: all 0.4s ease-in-out;
+}
+
+/* Cor de destaque: Gold/Amber (simulando as luzes) */
+.aesthetic-button {
+    background-color: #f59e0b; /* Gold/Amber */
+    color: #1e293b; /* Texto escuro do fundo */
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    transition: background-color 0.3s, transform 0.1s;
+}
+.aesthetic-button:hover {
+    background-color: #d97706; /* Amber mais escuro no hover */
+    transform: translateY(-2px); /* Efeito de elevação suave */
+}
+.aesthetic-button:disabled {
+     background-color: #475569; /* Cinza suave quando desabilitado */
+     color: #94a3b8;
+     cursor: not-allowed;
+     transform: none;
+}
+/* Placeholder de Perfil - Contêiner Circular com Borda Gold */
+.profile-placeholder {
+    width: 80px;
+    height: 80px;
+    overflow: hidden;
+    border: 3px solid #f59e0b; /* Borda Gold */
+    border-radius: 50%; /* Transforma em círculo */
+    background-color: #475569; /* Fundo cinza caso a imagem falhe */
+    flex-shrink: 0; /* Impede que ele encolha */
+}
+/* Cor de Sucesso: Emerald Green (simulando a árvore de natal) */
+.success-color {
+    color: #10b981; /* Emerald Green suave */
+}
+.aesthetic-title {
+    /* Título limpo e moderno */
+    color: #e0e7ff; 
+    font-weight: 800;
+}
+/* Animação de entrada suave */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+    animation: fadeIn 0.5s ease-out;
+}

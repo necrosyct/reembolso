@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reembolso Bundles Ugc</title>
+    <!-- Incluindo Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link para estilos customizados (cores e animações) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="app-container" class="aesthetic-card max-w-lg w-full p-8 rounded-2xl text-white animate-fadeIn">
+
+        <!-- Passo 1: Tela de Boas-Vindas -->
+        <div id="step-1" class="text-center">
+            <h1 class="text-4xl font-extrabold mb-6 aesthetic-title">
+                BEM-VINDO AO REEMBOLSO BUNDLES UGC
+            </h1>
+            <p class="mb-8 text-gray-400 tracking-normal">
+                Esta interface simula o processo de solicitação de estorno de itens UGC no Roblox.
+            </p>
+            <button onclick="nextStep(2)" class="aesthetic-button text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition duration-300">
+                INICIAR
+            </button>
+        </div>
+
+        <!-- Passo 2: Entrada do Nickname e Perfil -->
+        <div id="step-2" class="hidden">
+            <h2 class="text-2xl font-bold mb-6 text-center aesthetic-title">
+                DIGITE SEU NICK DO ROBLOX ABAIXO:
+            </h2>
+            
+            <input 
+                type="text" 
+                id="roblox-nick" 
+                placeholder="Ex: Usuário_Legal123"
+                oninput="updateProfile()"
+                class="w-full p-3 mb-8 bg-gray-600/50 text-white border border-gray-500 rounded-xl focus:ring-amber-500 focus:border-amber-500 placeholder:text-gray-400"
+                maxlength="20"
+            >
+
+            <!-- Área de Visualização do Perfil -->
+            <div id="profile-area" class="hidden flex items-center space-x-4 bg-gray-600/30 p-4 rounded-xl mb-8 border border-gray-600">
+                
+                <!-- Placeholder de Avatar (Simulação de Headshot) -->
+                <div class="profile-placeholder">
+                    <img 
+                        id="profile-avatar" 
+                        src="https://placehold.co/80x80/f59e0b/1e293b?text=R" 
+                        alt="Avatar do Usuário Roblox" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <div>
+                    <p class="text-sm text-gray-400">Perfil Encontrado:</p>
+                    <p id="displayed-nick" class="text-xl font-bold text-amber-400 tracking-wide"></p>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <button 
+                id="submit-reembolso" 
+                onclick="nextStep(3)" 
+                disabled
+                class="w-full aesthetic-button text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition duration-300 disabled:opacity-50 disabled:transform-none"
+            >
+                SOLICITAR REEMBOLSO
+            </button>
+
+            <!-- Botão Admin (Oculto, aparece somente com 'secret123321') -->
+            <button 
+                id="access-admin" 
+                onclick="accessAdminPanel()" 
+                class="hidden w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition duration-300"
+            >
+                ???
+            </button>
+        </div>
+
+        <!-- Passo 3: Tela de Confirmação (Sucesso) -->
+        <div id="step-3" class="hidden text-center">
+            <!-- Ícone de Sucesso em Emerald Green -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 success-color mx-auto mb-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <h2 class="text-2xl font-bold mb-4 success-color">
+                REEMBOLSO SOLICITADO COM SUCESSO!
+            </h2>
+            <p class="text-gray-300 tracking-wide">
+                O processamento da sua solicitação foi iniciado. O prazo estimado para a conclusão do estorno é de 
+                <span class="font-bold text-yellow-300">24 a 72 horas</span>, podendo se estender para 
+                <span class="font-bold text-yellow-300">até 7 dias úteis</span> em casos excepcionais.
+            </p>
+            <p class="mt-6 text-sm text-gray-500">
+                Obrigado por usar a interface de Reembolso UGC.
+            </p>
+            <button onclick="resetApp()" class="mt-8 bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300">
+                NOVA SOLICITAÇÃO
+            </button>
+        </div>
+        
+        <!-- Passo 4: Tela de Administrador (Novo) -->
+        <div id="step-admin" class="hidden text-center">
+            <h2 class="text-3xl font-extrabold mb-4 text-red-400">
+                WoW! Como Você Chegou Até Aqui?
+            </h2>
+            <!-- Ícone de acesso restrito (um cadeado em Gold) -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-amber-500 mx-auto mb-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-6 3h18a2.25 2.25 0 0 1 2.25 2.25v6.75a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 19.5v-6.75a2.25 2.25 0 0 1 2.25-2.25Z" />
+            </svg>
+            
+            <div class="mb-6 space-y-2">
+                <p class="text-lg text-gray-300">
+                    Usuário: <span id="admin-nick-display" class="font-bold text-amber-400 tracking-wider"></span>
+                </p>
+                <p class="text-sm text-gray-400">
+                    Acesso em: <span id="admin-time-display" class="font-semibold text-gray-200"></span>
+                </p>
+                <p class="text-sm text-gray-500 pt-4">
+                    Aqui Não Tem Nada! Apenas Um Segredo, Agora Nosso ;)
+                </p>
+            </div>
+            
+            <button onclick="resetApp()" class="mt-8 bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300">
+                SAIR
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Link para o script JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
